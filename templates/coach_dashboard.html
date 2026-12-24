@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Coach Dashboard | Cuspis Hub{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="auth-card">
+
+        <span class="auth-tag">COACH PANEL</span>
+
+        <h1>Welcome, {{ request.user.username }}! 👋</h1>
+
+        <p>You are successfully logged in as a Coach.</p>
+
+        <hr>
+
+        <h4>Your Profile</h4>
+
+        <p><strong>Username:</strong> {{ request.user.username }}</p>
+        <p><strong>Email:</strong> {{ request.user.email }}</p>
+        <p><strong>Role:</strong> {{ profile.get_role_display }}</p>
+        <p><strong>Phone:</strong> {{ profile.phone|default:"Not added" }}</p>
+
+    </div>
+</section>
+
+{% endblock %}
