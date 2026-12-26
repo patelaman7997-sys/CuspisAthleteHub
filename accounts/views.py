@@ -88,9 +88,17 @@ def dashboard_view(request):
 
         return redirect('home')
 
+
 @login_required
 def athlete_dashboard(request):
-    profile = request.user.profile
+    try:
+        profile = request.user.profile
+    except UserProfile.DoesNotExist:
+        messages.error(
+            request,
+            "Your user profile was not found. Please contact the administrator."
+        )
+        return redirect('home')
 
     if profile.role != 'athlete':
         return redirect('dashboard')
@@ -102,11 +110,19 @@ def athlete_dashboard(request):
 
 @login_required
 def coach_dashboard(request):
-    profile = request.user.profile
+    try:
+        profile = request.user.profile
+    except UserProfile.DoesNotExist:
+        messages.error(
+            request,
+            "Your user profile was not found. Please contact the administrator."
+        )
+        return redirect('home')
 
     if profile.role != 'coach':
         return redirect('dashboard')
 
     return render(request, 'coach_dashboard.html', {
         'profile': profile
-    }) 
+    })
+

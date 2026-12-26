@@ -266,6 +266,99 @@
 </section>
 
 
+<!-- DYNAMIC TRAINING PROGRAMS -->
+<section class="dynamic-programs-section section-padding" id="available-programs">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">EXPLORE OUR PROGRAMS</span>
+
+            <h2>
+                TRAIN SMARTER.
+                <br>
+                <span>PERFORM STRONGER.</span>
+            </h2>
+
+            <p>
+                Discover structured training programs designed
+                to improve your skills and athletic performance.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            {% for program in programs %}
+
+            <div class="col-md-6 col-lg-4">
+                <div class="dynamic-program-card">
+
+                    <div class="program-card-top">
+                        <span class="program-category">
+                            {{ program.sport }}
+                        </span>
+
+                        <span class="program-level">
+                            {{ program.get_difficulty_level_display }}
+                        </span>
+                    </div>
+
+                    <div class="program-card-body">
+
+                        <h3>{{ program.title }}</h3>
+
+                        <p>{{ program.description }}</p>
+
+                        <div class="program-details">
+                            <div>
+                                <span>COACH</span>
+                                <strong>
+                                    {% if program.coach %}
+                                        {{ program.coach.full_name }}
+                                    {% else %}
+                                        Not Assigned
+                                    {% endif %}
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>DURATION</span>
+                                <strong>{{ program.duration_weeks }} Weeks</strong>
+                            </div>
+                        </div>
+
+                        <a href="{% url 'training_program_list' %}" class="program-view-link">
+                            View All Programs ↗
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+            {% empty %}
+
+            <div class="col-12 text-center">
+                <h4>No Training Programs Available</h4>
+                <p>New programs will be available soon.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{% url 'training_program_list' %}" class="btn-primary-custom">
+                Explore All Programs ↗
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+
 <!-- WHY CHOOSE US -->
 <section class="why-section section-padding">
 

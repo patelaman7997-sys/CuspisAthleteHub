@@ -1,0 +1,83 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Cricket Training Programs | CuspisAthleteHub{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">
+            Cricket Training Programs
+        </h1>
+        <p class="text-secondary">
+            Improve your cricket skills with professional training programs.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        {% for program in programs %}
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow border-0">
+
+                <div class="card-body p-4">
+
+                    <span class="badge bg-success mb-3">
+                        {{ program.get_difficulty_level_display }}
+                    </span>
+
+                    <h4 class="fw-bold">
+                        {{ program.title }}
+                    </h4>
+
+                    <p class="text-secondary">
+                        {{ program.description }}
+                    </p>
+
+                    <hr>
+
+                    <p>
+                        <strong>Sport:</strong> {{ program.sport }}
+                    </p>
+
+                    <p>
+                        <strong>Coach:</strong>
+                        {% if program.coach %}
+                            {{ program.coach.full_name }}
+                        {% else %}
+                            Not Assigned
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        <strong>Duration:</strong>
+                        {{ program.duration_weeks }} Weeks
+                    </p>
+
+                    <p>
+                        <strong>Level:</strong>
+                        {{ program.get_difficulty_level_display }}
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center">
+            <h4>No Training Programs Available</h4>
+            <p>Please check back later.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
