@@ -57,6 +57,13 @@
                         {{ program.duration_weeks }} Weeks
                     </p>
 
+                    <div class="mt-3">
+                        <a href="{% url 'training_program_detail' program.pk %}"
+                            class="btn btn-outline-primary">
+                            View Details
+                        </a>
+                    </div>
+
                     <p>
                         <strong>Level:</strong>
                         {{ program.get_difficulty_level_display }}

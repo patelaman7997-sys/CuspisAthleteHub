@@ -7,4 +7,7 @@ urlpatterns = [
     path('', include('core.urls')),
     path('accounts/', include('accounts.urls')),
     path('programs/', include('training_programs.urls')),
+    path('coaches/', include('coaches.urls')),
+    path('fitness-classes/', include('workouts.urls')),
 ]
+

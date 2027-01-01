@@ -1,10 +1,72 @@
+
 {% extends 'base.html' %}
 
-{% block title %}Contact | Cuspis Athlete Hub{% endblock %}
+{% block title %}Contact Us | Cuspis Athlete Hub{% endblock %}
 
 {% block content %}
+
 <div class="container py-5">
-    <h1>Contact Us</h1>
-    <p>Get in touch with Cuspis Athlete Hub.</p>
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Contact Us</h1>
+        <p class="text-secondary">
+            Have questions? Get in touch with our team.
+            We would love to hear from you.
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4 p-md-5">
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {% for field in form %}
+
+                            <div class="mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ field.errors }}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg w-100">
+                            Send Message
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
+
 {% endblock %}

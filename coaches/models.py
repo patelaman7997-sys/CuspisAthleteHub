@@ -15,6 +15,7 @@ class Coach(models.Model):
     qualification = models.CharField(max_length=150, blank=True)
     bio = models.TextField(blank=True)
     phone = models.CharField(max_length=15, blank=True)
+    is_approved = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

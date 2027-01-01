@@ -33,8 +33,8 @@
             </p>
 
             <div class="hero-buttons">
-                <a href="#join" class="btn-primary-custom">
-                    Explore Platform <span>↗</span>
+                <a href="{% url 'training_program_list' %}" class="btn-primary-custom">
+                    Explore Programs <span>↗</span>
                 </a>
 
                 <a href="#features" class="btn-outline-custom">
@@ -327,9 +327,9 @@
                             </div>
                         </div>
 
-                        <a href="{% url 'training_program_list' %}" class="program-view-link">
-                            View All Programs ↗
-                        </a>
+                       <a href="{% url 'training_program_detail' program.pk %}" class="program-view-link">
+                        View Details ↗
+                       </a>
 
                     </div>
 
@@ -449,10 +449,9 @@
                 Discover a smarter way to manage performance.
             </p>
 
-            <a href="{% url 'about' %}" class="btn-primary-custom">
-                Discover CuspisHub ↗
+            <a href="{% url 'register' %}" class="btn-primary-custom">
+                Join Now ↗
             </a>
-
         </div>
 
     </div>

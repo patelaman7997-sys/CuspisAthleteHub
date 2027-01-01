@@ -1,0 +1,76 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Our Coaches | Cuspis Athlete Hub{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Meet Our Coaches</h1>
+        <p class="text-secondary">
+            Learn from experienced coaches and take your athletic performance to the next level.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        {% for coach in coaches %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card h-100 shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold">{{ coach.full_name }}</h4>
+
+                    <p class="text-primary mb-2">
+                        {{ coach.specialization }}
+                    </p>
+
+                    <p>
+                        <strong>Experience:</strong>
+                        {{ coach.experience_years }} years
+                    </p>
+
+                    {% if coach.qualification %}
+                    <p>
+                        <strong>Qualification:</strong>
+                        {{ coach.qualification }}
+                    </p>
+                    {% endif %}
+
+                    {% if coach.bio %}
+                    <p>{{ coach.bio }}</p>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center py-5">
+            <h4>No Coaches Available</h4>
+            <p class="text-secondary">
+                Our approved coach profiles will appear here soon.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="{% url 'register' %}" class="btn btn-primary btn-lg">
+            Join Cuspis Athlete Hub
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

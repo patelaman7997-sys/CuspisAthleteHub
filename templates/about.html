@@ -1,11 +1,151 @@
+
 {% extends 'base.html' %}
 
-{% block title %}About | Cuspis Athlete Hub{% endblock %}
+{% block title %}About Us | Cuspis Athlete Hub{% endblock %}
 
 {% block content %}
+
 <div class="container py-5">
-    <h1>About Cuspis Athlete Hub</h1>
-    <p>Our platform helps athletes and coaches manage training,
-       memberships and performance records.</p>
+
+    <!-- Hero Section -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">
+            About Cuspis Athlete Hub
+        </h1>
+
+        <p class="lead text-secondary mt-3">
+            Empowering athletes. Supporting coaches.
+            Building stronger sporting communities.
+        </p>
+    </div>
+
+    <!-- Introduction -->
+    <div class="row align-items-center g-4 mb-5">
+
+        <div class="col-lg-6">
+            <h2 class="fw-bold">Who We Are</h2>
+
+            <p>
+                Cuspis Athlete Hub is a sports and fitness management
+                platform designed to connect athletes and coaches
+                through structured training and performance tracking.
+            </p>
+
+            <p>
+                Our platform provides tools to manage training programs,
+                fitness activities, memberships and athlete progress
+                in one convenient place.
+            </p>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="bg-light rounded-4 p-5 text-center">
+                <h3 class="fw-bold">Train. Improve. Achieve.</h3>
+                <p class="text-secondary mb-0">
+                    Your journey towards better athletic performance
+                    starts here.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Mission and Vision -->
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold">Our Mission</h3>
+
+                    <p class="text-secondary">
+                        To make sports training more organized,
+                        accessible and effective by providing athletes
+                        and coaches with useful digital tools.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold">Our Vision</h3>
+
+                    <p class="text-secondary">
+                        To build a supportive sporting community where
+                        athletes can develop their skills, monitor
+                        progress and achieve their fitness goals.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Features -->
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">What We Offer</h2>
+        <p class="text-secondary">
+            Everything needed to support an athlete's journey.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-3">
+                <div class="card-body">
+                    <h5 class="fw-bold">Athlete Management</h5>
+                    <p class="text-secondary">
+                        Manage athlete profiles and personal
+                        training information.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-3">
+                <div class="card-body">
+                    <h5 class="fw-bold">Training Programs</h5>
+                    <p class="text-secondary">
+                        Explore structured programs designed
+                        for different fitness levels.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-3">
+                <div class="card-body">
+                    <h5 class="fw-bold">Progress Tracking</h5>
+                    <p class="text-secondary">
+                        Monitor training activities and
+                        athletic development.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center mt-5">
+        <h2 class="fw-bold">Ready to Start Your Journey?</h2>
+
+        <p class="text-secondary">
+            Join Cuspis Athlete Hub and take the next step
+            towards your fitness goals.
+        </p>
+
+        <a href="{% url 'register' %}"
+           class="btn btn-primary btn-lg mt-2">
+            Join Now
+        </a>
+    </div>
+
 </div>
+
 {% endblock %}

@@ -1,6 +1,8 @@
 
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib import messages
 from training_programs.models import TrainingProgram
+from .forms import ContactMessageForm
 
 
 def home(request):
@@ -18,4 +20,19 @@ def about(request):
 
 
 def contact(request):
-    return render(request, 'contact.html')
+    if request.method == 'POST':
+        form = ContactMessageForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                'Your message has been submitted successfully!'
+            )
+            return redirect('contact')
+    else:
+        form = ContactMessageForm()
+
+    return render(request, 'contact.html', {
+        'form': form
+    })

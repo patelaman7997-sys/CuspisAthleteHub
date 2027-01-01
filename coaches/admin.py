@@ -10,9 +10,12 @@ class CoachAdmin(admin.ModelAdmin):
         'user',
         'specialization',
         'experience_years',
+        'is_approved',
         'phone',
         'created_at',
     )
+
+    list_editable = ('is_approved',)
 
     search_fields = (
         'full_name',
@@ -21,4 +24,8 @@ class CoachAdmin(admin.ModelAdmin):
         'phone',
     )
 
-    list_filter = ('specialization', 'experience_years')
+    list_filter = (
+        'specialization',
+        'experience_years',
+        'is_approved',
+    )

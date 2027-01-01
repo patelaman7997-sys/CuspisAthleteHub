@@ -1,0 +1,91 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Fitness Classes | Cuspis Athlete Hub{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Our Fitness Classes</h1>
+        <p class="text-secondary">
+            Discover structured workouts designed to improve your strength,
+            fitness and athletic performance.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        {% for workout in workouts %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card h-100 shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <span class="badge bg-primary mb-3">
+                        {{ workout.training_program.difficulty_level|title }}
+                    </span>
+
+                    <h4 class="fw-bold">
+                        {{ workout.exercise_name }}
+                    </h4>
+
+                    <p class="text-secondary">
+                        Program: {{ workout.training_program.title }}
+                    </p>
+
+                    <hr>
+
+                    <p>
+                        <strong>Sets:</strong> {{ workout.sets }}
+                    </p>
+
+                    <p>
+                        <strong>Repetitions:</strong> {{ workout.repetitions }}
+                    </p>
+
+                    {% if workout.duration_minutes %}
+                    <p>
+                        <strong>Duration:</strong>
+                        {{ workout.duration_minutes }} minutes
+                    </p>
+                    {% endif %}
+
+                    {% if workout.instructions %}
+                    <p>
+                        <strong>Instructions:</strong><br>
+                        {{ workout.instructions }}
+                    </p>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center py-5">
+            <h4>No Fitness Classes Available</h4>
+            <p class="text-secondary">
+                Fitness classes will be displayed here once available.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="{% url 'register' %}" class="btn btn-primary btn-lg">
+            Join Now
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}
